@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 5. SABPAISA PAYMENT GATEWAY INTEGRATION
   const SABPAISA_CONFIG = {
     clientCode: 'ARKM1',
-    merchantName: 'ARK Management',
+    merchantName: 'ARK Digital',
     brandName: 'ARK Digital'
   };
 
@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="sp-modal-title">
               <h3>SabPaisa Payment Gateway</h3>
             </div>
-            <span class="sp-badge">Merchant ID: ${SABPAISA_CONFIG.clientCode} | ${SABPAISA_CONFIG.merchantName}</span>
+            <span class="sp-badge">Merchant ID: ${SABPAISA_CONFIG.clientCode} | ${SABPAISA_CONFIG.brandName}</span>
           </div>
           <button type="button" class="sp-close-btn" id="spModalCloseBtn">&times;</button>
         </div>
@@ -94,12 +94,12 @@ document.addEventListener('DOMContentLoaded', () => {
               <strong id="spModalPlanName" style="color:#fff;">Organic SEO Services</strong>
             </div>
             <div class="sp-summary-row">
-              <span>Merchant Entity</span>
-              <span>${SABPAISA_CONFIG.merchantName}</span>
+              <span>Brand Entity</span>
+              <span>${SABPAISA_CONFIG.brandName}</span>
             </div>
             <div class="sp-summary-row total">
               <span>Total Amount Payable</span>
-              <span class="price-val" id="spModalPlanPrice">₹999</span>
+              <span class="price-val" id="spModalPlanPrice">₹1</span>
             </div>
           </div>
 
