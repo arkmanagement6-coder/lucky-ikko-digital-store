@@ -37,6 +37,10 @@ module.exports = async (req, res) => {
     const protocol = req.headers['x-forwarded-proto'] || 'https';
     const returnUrl = `${protocol}://${host}/services.html?payment=complete`;
 
+    const cleanEmail = payerEmail.trim();
+    const cleanName = payerName.trim();
+    const cleanMobile = payerMobile.trim();
+
     // SabPaisa PG 3.0 HMAC-SHA256 Checksum
     const checksumMessage = `${clientCode}|${merchantTxnId}|${amountInPaise}|INR|${timestamp}`;
     const checksum = crypto
@@ -44,14 +48,22 @@ module.exports = async (req, res) => {
       .update(checksumMessage)
       .digest('hex');
 
+    // Comprehensive payload including all field aliases for SabPaisa PG 3.0 & Reporting Database
     const payload = {
       merchantId: clientCode,
       merchantTxnId: merchantTxnId,
       amount: amountInPaise,
       currency: 'INR',
-      customerName: payerName.trim(),
-      customerEmail: payerEmail.trim(),
-      customerPhone: payerMobile.trim(),
+      customerName: cleanName,
+      payerName: cleanName,
+      customerEmail: cleanEmail,
+      payerEmail: cleanEmail,
+      email: cleanEmail,
+      userEmail: cleanEmail,
+      customerPhone: cleanMobile,
+      payerMobile: cleanMobile,
+      phone: cleanMobile,
+      mobileNo: cleanMobile,
       returnUrl: returnUrl,
       timestamp: timestamp,
       checksum: checksum
