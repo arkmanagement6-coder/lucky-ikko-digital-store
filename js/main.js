@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <div class="sp-summary-row total">
               <span>Total Amount Payable</span>
-              <span class="price-val" id="spModalPlanPrice">₹1</span>
+              <span class="price-val" id="spModalPlanPrice">₹999</span>
             </div>
           </div>
 
@@ -158,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const payerName = document.getElementById('spPayerName').value.trim();
         const payerEmail = document.getElementById('spPayerEmail').value.trim();
         const payerMobile = document.getElementById('spPayerMobile').value.trim();
-        const currentAmount = modalOverlay.getAttribute('data-price') || '1';
+        const currentAmount = modalOverlay.getAttribute('data-price') || '999';
         const currentPlan = modalOverlay.getAttribute('data-plan') || 'Organic SEO Services';
 
         if (!payerName || !payerEmail || !payerMobile) {
@@ -257,11 +257,11 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       const href = btn.getAttribute('href') || '';
       let planName = 'Organic SEO Services';
-      let planPrice = 1;
+      let planPrice = 999;
 
       if (href.includes('SEO')) {
         planName = 'Organic SEO Services';
-        planPrice = 1;
+        planPrice = 999;
       } else if (href.includes('GoogleListing')) {
         planName = 'Google Listing Optimization';
         planPrice = 1999;
@@ -304,7 +304,7 @@ document.addEventListener('DOMContentLoaded', () => {
       payNowBtn.addEventListener('click', () => {
         const selected = serviceSelect ? serviceSelect.value : 'SEO Services';
         let planName = 'Organic SEO Services';
-        let planPrice = 1;
+        let planPrice = 999;
         if (selected.includes('Paid')) { planName = 'ROI-Driven Paid Ads'; planPrice = 4999; }
         else if (selected.includes('Google')) { planName = 'Google Listing Optimization'; planPrice = 1999; }
         else if (selected.includes('PR')) { planName = 'Public Relations & PR Services'; planPrice = 19999; }
