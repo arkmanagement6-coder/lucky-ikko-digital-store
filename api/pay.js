@@ -26,8 +26,8 @@ module.exports = async (req, res) => {
     }
 
     const clientCode = 'ARKM1';
-    const apiKey = 'sp_P4FN07lSTKNxqbLdT2SN5ZvKCzBTxasI0PgsMaM7_Og';
-    const secretKey = 'sec_C-0PTD_nPJ2Q4j7JDGDqhmqQLYyNEXTLkiJgp_dAAMU';
+    const apiKey = 'sp_GyFnan_rzLBnWAZX3jowPaf0t2CarBgQu6gqH69h10g';
+    const secretKey = 'sec_hpGUhme8y22uzzYot9V3_7Fg2LQ53soVvSX4XTF4kh0';
     
     const merchantTxnId = ('AK' + Date.now()).substring(0, 15);
     const timestamp = Math.floor(Date.now() / 1000).toString();
